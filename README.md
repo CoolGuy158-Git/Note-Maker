@@ -1,6 +1,7 @@
 # Note Maker
 <small>Yet Another Note Maker App</small>
 
+![NoteMaker Image](assets/pictures/Banner.png)
 ---
 
 ## For the casual users
