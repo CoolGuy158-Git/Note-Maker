@@ -60,21 +60,23 @@ def copy():
 menu_bar = customtkinter.CTkFrame(root)
 menu_bar.pack(fill="x", padx=20, pady=(20, 10))
 
-edit_btn = customtkinter.CTkButton(menu_bar, text="Edit", command=toggle_edit_on_or_off_edit, width=10)
+button_frame = customtkinter.CTkFrame(menu_bar, fg_color="transparent")
+button_frame.pack(anchor="center")
+
+edit_btn = customtkinter.CTkButton(button_frame, text="Edit", command=toggle_edit_on_or_off_edit, width=40)
 edit_btn.pack(side="left", padx=5)
 
-open_btn = customtkinter.CTkButton(menu_bar, text="Load", command=open_file, width=10)
+open_btn = customtkinter.CTkButton(button_frame, text="Load", command=open_file, width=40)
 open_btn.pack(side="left", padx=5)
 
-know_more_btn = customtkinter.CTkButton(menu_bar, text="Know More", command=lambda:make_know_window(root), width=10)
+know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root), width=40)
 know_more_btn.pack(side="left", padx=5)
 
-copy_btn = customtkinter.CTkButton(menu_bar, text="Copy", command=copy, width=10)
+copy_btn = customtkinter.CTkButton(button_frame, text="Copy", command=copy, width=40)
 copy_btn.pack(side="left", padx=5)
 
 input_text_box = customtkinter.CTkTextbox(root, border_width=int(settings["border_width"]))
 input_text_box.pack(fill="x", padx=20, pady=(20, 10))
-
 output_frame = customtkinter.CTkFrame(root,border_width=int(settings["border_width"]))
 output_frame.pack(fill="both", expand=True, padx=20, pady=(10, 20))
 output = customtkinter.CTkTextbox(output_frame, bg_color="gray")

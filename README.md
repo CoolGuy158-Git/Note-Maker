@@ -92,4 +92,5 @@ What you can contribute:
 
 <p><strong>Creator: </strong><a href="https://github.com/CoolGuy158-Git">CoolGuy158</a></p>
 <p><strong>Buy me a coffee so I can study: </strong><a href="https://ko-fi.com/coolguy158">Kofi</a></p>
+<p><strong>Share it to others: </strong><a href="https://coolguy158.itch.io/note-maker">Itch</a></p>
 <p><strong>Themes: </strong><a href="https://github.com/a13xe/CTkThemesPack">CTkThemesPack</a></p>
