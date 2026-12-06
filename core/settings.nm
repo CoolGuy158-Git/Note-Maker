@@ -1,0 +1,6 @@
+theme = themes/autumn.json
+dark_mode = True
+windows_alpha = 1.0
+border_width = 5
+divider = :
+starter = -
