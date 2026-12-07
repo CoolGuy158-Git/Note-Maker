@@ -91,7 +91,17 @@ What you can contribute:
 
 ### Credits
 
+---
+
 <p><strong>Creator: </strong><a href="https://github.com/CoolGuy158-Git">CoolGuy158</a></p>
 <p><strong>Buy me a coffee so I can study: </strong><a href="https://ko-fi.com/coolguy158">Kofi</a></p>
 <p><strong>Share it to others: </strong><a href="https://coolguy158.itch.io/note-maker">Itch</a></p>
 <p><strong>Themes: </strong><a href="https://github.com/a13xe/CTkThemesPack">CTkThemesPack</a></p>
+
+### Notes
+
+---
+
+- Click enter twice to submit your pasted thing
+- The terminal may appear during run, don't be afraid of it, it's just being transparent.
+- To change appearance and other options, go to ```core/settings.nm```

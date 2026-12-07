@@ -5,21 +5,25 @@ Main
 print("App starting...")
 import customtkinter
 import tkinter.filedialog
+import tkinter.messagebox
 from notes_gen.bullets_gen import generate_bullets, get_meaning
 from notes_gen.subject_class import pick_subject
 from extra_scripts.know_more import make_know_window
+import datetime
+import os
 
 settings = {}
 with open("core/settings.nm", encoding="utf-8") as f:
     for line in f:
         key, value = line.strip().split(" = ")
         settings[key] = value
+
+if settings["use_google_tts"].lower() == "true":
+    import gtts
+    import pygame
 print()
 print("Configurations:")
-print(f"Theme: {settings["theme"]}")
-print(f"Dark Mode: {settings["dark_mode"]}")
-print(f"App transparency: {settings["windows_alpha"]}")
-print(f"Curves: {settings['border_width']}")
+print(settings)
 print()
 
 print("Setting up GUI...")
@@ -33,6 +37,7 @@ root = customtkinter.CTk()
 root.attributes("-alpha", settings["windows_alpha"])
 root.geometry("500x600")
 root.title("NoteMaker")
+root.iconbitmap("assets/pictures/icon.ico")
 def toggle_edit_on_or_off_edit():
     global output_frame_enabled
     if output_frame_enabled:
@@ -57,6 +62,16 @@ def copy():
     text = output.get("1.0", "end-1c")
     root.clipboard_clear()
     root.clipboard_append(text)
+
+def save():
+    text = output.get("1.0", "end-1c")
+    name = "NoteMakerNotes_" + datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+    print(f"Saving file as: notes/{name}")
+
+    with open("notes/" + name, "w", encoding="utf-8") as f:
+        f.write(text + "\n\n =Made using NoteMaker: https://coolguy158.itch.io/note-maker=")
+    tkinter.messagebox.showinfo("Save", "Saved as: " + f"notes/{name}")
+
 menu_bar = customtkinter.CTkFrame(root)
 menu_bar.pack(fill="x", padx=20, pady=(20, 10))
 
@@ -69,11 +84,32 @@ edit_btn.pack(side="left", padx=5)
 open_btn = customtkinter.CTkButton(button_frame, text="Load", command=open_file, width=40)
 open_btn.pack(side="left", padx=5)
 
-know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root), width=40)
+know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40)
 know_more_btn.pack(side="left", padx=5)
 
 copy_btn = customtkinter.CTkButton(button_frame, text="Copy", command=copy, width=40)
 copy_btn.pack(side="left", padx=5)
+
+save_btn = customtkinter.CTkButton(button_frame, text="Save", command=save, width=40)
+save_btn.pack(side="left", padx=5)
+
+if settings["use_google_tts"].lower() == "true":
+    def read():
+        try:
+            text = output.get("1.0", "end-1c")
+            speech = gtts.gTTS(text, lang="en")
+            speech.save("temp/read.mp3")
+            pygame.mixer.init()
+            pygame.mixer.music.load("temp/read.mp3")
+            pygame.mixer.music.play()
+            while pygame.mixer.music.get_busy():
+                root.update()
+            pygame.mixer.music.stop()
+            pygame.mixer.quit()
+        except Exception as e:
+            tkinter.messagebox.showerror("Error", f"Unknown error: {e}")
+    read_btn = customtkinter.CTkButton(button_frame, text="Read Aloud", command=read, width=40)
+    read_btn.pack(side="left", padx=5)
 
 input_text_box = customtkinter.CTkTextbox(root, border_width=int(settings["border_width"]))
 input_text_box.pack(fill="x", padx=20, pady=(20, 10))
@@ -87,8 +123,8 @@ output_frame_enabled = False
 def get_answer():
     print("Making answer...")
     global output_frame_enabled
-    phar = input_text_box.get("1.0", "end").replace("\n", " ")
-    meanings = get_meaning(phar)
+    phar = " ".join(input_text_box.get("1.0", "end-1c").split())
+    meanings = get_meaning(phar, discard_percentage=float(settings["discard_percentage"]))
     output.tag_config("subject", foreground="#E9AD68")
     output.tag_config("notes", foreground="white")
     output_text_bullet = generate_bullets(meanings,divider=settings["divider"], starter=settings["starter"])
@@ -102,5 +138,16 @@ def get_answer():
     output.configure(state="disabled")
     output_frame_enabled = False
     print(f"Output: {output_text_bullet}\n")
+def on_closing():
+    print("Closing root...")
+    print("Removing temp files...")
+    if os.path.exists("temp/read.mp3"):
+        try:
+            os.remove("temp/read.mp3")
+        except Exception as e:
+            print(f"FAIL: Unable to remove temp file: {e}")
+    print("Done!")
+    root.destroy()
+root.protocol("WM_DELETE_WINDOW", on_closing)
 root.bind("<Double-Return>", lambda event: get_answer())
 root.mainloop()

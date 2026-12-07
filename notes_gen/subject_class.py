@@ -4,10 +4,6 @@ Subject classifier
 Classifies subjects based on the frequencies of words in there.
 """
 
-# Had a little AI help generating this dict
-# Nowhere else did I get AI help
-# Come on, you really expect me to type all of this by hand?
-
 import ast
 subject_class_file = "core/subject_class.nm"
 with open(subject_class_file, "r", encoding="utf-8") as f:

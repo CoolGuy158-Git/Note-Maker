@@ -1,6 +1,8 @@
-theme = themes/autumn.json
+theme = themes/notemaker.json
 dark_mode = True
-windows_alpha = 1.0
+windows_alpha = 0.96
 border_width = 5
 divider = :
 starter = -
+discard_percentage = 0.40
+use_google_tts = True

@@ -848,7 +848,6 @@ campaigning
 campanile
 camper
 campus
-can
 canal
 cancer
 candelabra
@@ -6643,7 +6642,6 @@ weight
 weird
 welcome
 welfare
-well
 well-being
 west
 western
@@ -7215,3 +7213,6 @@ mitochondria
 ribosome
 rna
 atp
+immune
+chlorophyll
+third
