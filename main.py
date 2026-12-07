@@ -13,6 +13,7 @@ import datetime
 import os
 
 settings = {}
+saved_file = False
 with open("core/settings.nm", encoding="utf-8") as f:
     for line in f:
         key, value = line.strip().split(" = ")
@@ -64,6 +65,7 @@ def copy():
     root.clipboard_append(text)
 
 def save():
+    global saved_file
     text = output.get("1.0", "end-1c")
     name = "NoteMakerNotes_" + datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     print(f"Saving file as: notes/{name}")
@@ -71,6 +73,7 @@ def save():
     with open("notes/" + name, "w", encoding="utf-8") as f:
         f.write(text + "\n\n =Made using NoteMaker: https://coolguy158.itch.io/note-maker=")
     tkinter.messagebox.showinfo("Save", "Saved as: " + f"notes/{name}")
+    saved_file = True
 
 menu_bar = customtkinter.CTkFrame(root)
 menu_bar.pack(fill="x", padx=20, pady=(20, 10))
@@ -121,6 +124,7 @@ output.configure(state="disabled")
 output_frame_enabled = False
 
 def get_answer():
+    global saved_file
     print("Making answer...")
     global output_frame_enabled
     phar = " ".join(input_text_box.get("1.0", "end-1c").split())
@@ -138,16 +142,22 @@ def get_answer():
     output.configure(state="disabled")
     output_frame_enabled = False
     print(f"Output: {output_text_bullet}\n")
+    saved_file = False
 def on_closing():
     print("Closing root...")
-    print("Removing temp files...")
-    if os.path.exists("temp/read.mp3"):
-        try:
-            os.remove("temp/read.mp3")
-        except Exception as e:
-            print(f"FAIL: Unable to remove temp file: {e}")
-    print("Done!")
-    root.destroy()
+    close = True
+    if not saved_file:
+        if not tkinter.messagebox.askyesno("Exit", "You have some unsaved notes. Are you sure you want to exit?"):
+            close = False
+    if close:
+        print("Removing temp files...")
+        if os.path.exists("temp/read.mp3"):
+            try:
+                os.remove("temp/read.mp3")
+            except Exception as e:
+                print(f"FAIL: Unable to remove temp file: {e}")
+        print("Done!")
+        root.destroy()
 root.protocol("WM_DELETE_WINDOW", on_closing)
 root.bind("<Double-Return>", lambda event: get_answer())
 root.mainloop()
