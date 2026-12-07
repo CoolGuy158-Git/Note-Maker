@@ -84,7 +84,7 @@ def get_meaning(input_phar,nouns_found_custom=None, discard_percentage=0.40):
                         if next_word in [n.lower() for n in nouns_found]:
                             word += " " + next_word
                     if word not in meanings_found:
-                        meaning.append((word, current_sentence.strip()))
+                        meaning.append((word, fragment.strip()))
                         meanings_found.append(word)
                     break # Stop here so that the other nouns in the same sentence is ignored
     return meaning
