@@ -105,4 +105,4 @@ What you can contribute:
 - Click enter twice to submit your pasted thing
 - The terminal may appear during run, don't be afraid of it, it's just being transparent.
 - To change appearance and other options, go to ```core/settings.nm```
-- When making notes for text that aren't in the field of science or math, toggle False remove nonspecific.
+- When making notes for text that aren't in the field of science or math, toggle False "remove_nonspecific" in settings.
