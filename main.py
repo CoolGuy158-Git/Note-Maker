@@ -128,7 +128,10 @@ def get_answer():
     print("Making answer...")
     global output_frame_enabled
     phar = " ".join(input_text_box.get("1.0", "end-1c").split())
-    meanings = get_meaning(phar, discard_percentage=float(settings["discard_percentage"]))
+    remove_non_spcific = False
+    if (settings["remove_nonspecific"]).lower() == "true":
+        remove_non_spcific = True
+    meanings = get_meaning(phar, discard_percentage=float(settings["discard_percentage"]), remove_nonspecific=remove_non_spcific)
     output.tag_config("subject", foreground="#E9AD68")
     output.tag_config("notes", foreground="white")
     output_text_bullet = generate_bullets(meanings,divider=settings["divider"], starter=settings["starter"])

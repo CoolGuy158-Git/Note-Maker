@@ -20,16 +20,20 @@ cellular respiration - the process of generating ATP
 ATP - is the molecules cell use to store energy.
 """
 import re
+from extra_scripts.word_importance import judge
 from notes_gen.subject_class import pick_subject, subjects
+
+
 nouns = []
 with open("core/noun.txt", "r", encoding="utf-8") as f:
     for line in f:
         nouns.append(line.strip())
     f.close()
-def get_nouns(input_phar, discard_percentage=0.40):
+def get_nouns(input_phar, discard_percentage=0.40, remove_nonspecific = True):
     """
     :param input_phar: The input phar or whatever.
     :param discard_percentage: The percentage of nouns to discard.
+    :param remove_nonspecific: Remove the non-specific nouns, toggle True or False.
     :return: Outputs N% of all the most common nouns found
     """
     nouns_found = []
@@ -37,7 +41,14 @@ def get_nouns(input_phar, discard_percentage=0.40):
     for word in input_phar.lower().split():
         word = re.sub(r"^[^\w-]+|[^\w-]+$", "", word)
         if word in nouns:
-            if not nouns_found_freq.get(word): # if noun is already seen don't append it anymore
+            keep = True
+            if remove_nonspecific:
+                score_percentage_keep = 50
+                score, score_percentage = judge(word)
+                keep = False
+                if score_percentage >= score_percentage_keep:
+                    keep = True
+            if not nouns_found_freq.get(word) and keep: # if noun is already seen don't append it anymore
                 # Note: This method assumes the first instance of the noun is always the MAIN meaning of it.
                 # Algorithm maybe further improved
                 nouns_found.append(word)
@@ -58,15 +69,16 @@ def get_nouns(input_phar, discard_percentage=0.40):
             nouns_found.remove(least_seen)
     return nouns_found
 
-def get_meaning(input_phar,nouns_found_custom=None, discard_percentage=0.40):
+def get_meaning(input_phar,nouns_found_custom=None, discard_percentage=0.40, remove_nonspecific = True):
     """
     :param input_phar: The input phar or whatever.
     :param discard_percentage: The percentage of nouns to discard.
+    :param remove_nonspecific: Remove the non-specific nouns, toggle True or False.
     :param nouns_found_custom: You can either let this func run get_nouns or paste the list of nouns yourself, this is useful if the user wants to define the nouns themselves
     :return: Pairs of nouns and their meaning
     """
     if nouns_found_custom is None:
-        nouns_found = get_nouns(input_phar, discard_percentage=discard_percentage)
+        nouns_found = get_nouns(input_phar, discard_percentage=discard_percentage, remove_nonspecific=remove_nonspecific)
     else:
         nouns_found = nouns_found_custom
     meaning = []
