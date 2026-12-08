@@ -87,14 +87,14 @@ edit_btn.pack(side="left", padx=5)
 open_btn = customtkinter.CTkButton(button_frame, text="Load", command=open_file, width=40)
 open_btn.pack(side="left", padx=5)
 
-know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40)
-know_more_btn.pack(side="left", padx=5)
-
 copy_btn = customtkinter.CTkButton(button_frame, text="Copy", command=copy, width=40)
 copy_btn.pack(side="left", padx=5)
 
 save_btn = customtkinter.CTkButton(button_frame, text="Save", command=save, width=40)
 save_btn.pack(side="left", padx=5)
+
+know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40)
+know_more_btn.pack(side="left", padx=5)
 
 if settings["use_google_tts"].lower() == "true":
     def read():
