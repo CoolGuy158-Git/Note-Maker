@@ -71,7 +71,7 @@ We also send **none** of the data online, all of this happens **locally**.
 
 ---
 
-## Disable
+### Disable
 
 By default, the markov chain is disabled.
 
