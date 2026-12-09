@@ -1,0 +1,621 @@
+additionally
+to
+furthermore
+moreover
+also
+besides
+likewise
+similarly
+in addition
+as well as
+however
+nevertheless
+nonetheless
+although
+whereas
+conversely
+instead
+on the other hand
+in contrast
+therefore
+consequently
+hence
+thus
+accordingly
+because
+since
+as a result
+due to
+resulting in
+firstly
+secondly
+finally
+subsequently
+previously
+meanwhile
+thereafter
+eventually
+initially
+next
+for example
+for instance
+such as
+namely
+specifically
+particularly
+in other words
+that is
+to illustrate
+indeed
+notably
+importantly
+especially
+primarily
+above all
+in fact
+in conclusion
+overall
+ultimately
+to summarize
+in summary
+in short
+if
+unless
+provided that
+assuming that
+otherwise
+whether
+even if
+and
+but
+or
+yet
+still
+although
+though
+while
+whilst
+whereupon
+thereupon
+notwithstanding
+regardless
+alternatively
+rather
+conversely
+unlike
+despite
+even though
+even so
+on the contrary
+by comparison
+in comparison
+as opposed to
+in spite of
+for this reason
+for that reason
+because of this
+owing to
+in consequence
+as such
+thereby
+whereby
+accordingly
+in turn
+so
+then
+afterward
+afterwards
+beforehand
+earlier
+later
+eventually
+at first
+at last
+in the meantime
+at the same time
+simultaneously
+concurrently
+following this
+prior to
+subsequent to
+to begin with
+to start with
+first
+second
+third
+lastly
+next up
+in the first place
+in the second place
+in the end
+to conclude
+to recapitulate
+in brief
+all in all
+on balance
+in essence
+in general
+in particular
+to be specific
+to clarify
+to explain
+to demonstrate
+to exemplify
+as an illustration
+as evidenced by
+as shown by
+as indicated by
+in fact
+indeed
+certainly
+undoubtedly
+clearly
+obviously
+naturally
+of course
+above all else
+more importantly
+most importantly
+to emphasize
+in particular
+after
+after which
+plus
+too
+not only but also
+equally important
+another
+further
+again
+what's more
+along with
+coupled with
+together with
+in the same way
+correspondingly
+identically
+comparably
+by the same token
+equally
+not to mention
+to say nothing of
+on top of that
+over and above
+in conjunction with
+alongside
+concurrently
+in parallel
+further still
+still further
+more than that
+beyond that
+in addition to this
+as well
+besides this
+over and beyond
+not merely but also
+although this may be true
+even when
+contrary to
+opposite to
+in opposition to
+against this
+by way of contrast
+dissimilarly
+differently
+on the flip side
+that said
+having said that
+be that as it may
+all the same
+for all that
+still and all
+yet still
+but still
+albeit
+albeit that
+even as
+despite the fact that
+in spite of the fact that
+regardless of
+irrespective of
+no matter
+whatever the case
+conversely speaking
+on the other side
+from another perspective
+from a different angle
+alternatively speaking
+rather than
+instead of
+in place of
+in lieu of
+due to the fact that
+on account of
+thanks to
+as a consequence
+henceforth
+thence
+therefrom
+thusly
+as a result of
+resulting from
+stemming from
+arising from
+brought about by
+caused by
+leading to
+giving rise to
+producing
+generating
+yielding
+culminating in
+ending in
+for which reason
+which is why
+that's why
+the reason being
+on the grounds that
+by reason of
+by virtue of
+in light of
+in view of
+considering that
+seeing that
+given that
+insofar as
+inasmuch as
+to the extent that
+with the result that
+so that
+in order that
+so as to
+with the effect that
+first of all
+second of all
+thirdly
+fourthly
+later on
+later still
+in the long run
+over time
+in due course
+in the course of time
+as time goes on
+in the interim
+temporarily
+for the time being
+at present
+currently
+presently
+now
+nowadays
+these days
+at this point
+at this stage
+at this juncture
+up to now
+until now
+so far
+heretofore
+hitherto
+in the past
+formerly
+once
+once upon a time
+at one time
+in the beginning
+originally
+at the outset
+from the start
+from the beginning
+after that
+following that
+in the aftermath
+in the wake of
+shortly after
+soon after
+immediately after
+right after
+thenceforth
+from then on
+ever since
+since then
+after a while
+after some time
+in due time
+in the final analysis
+by way of example
+by way of illustration
+to give an example
+to take an example
+take for example
+consider
+consider the case of
+one example is
+a case in point
+a good example is
+an instance of this is
+this can be seen in
+this is illustrated by
+this is demonstrated by
+this is shown by
+this is evidenced by
+as can be seen
+as can be observed
+as can be noted
+to put it another way
+to put it differently
+put another way
+stated differently
+in simpler terms
+simply put
+in plain terms
+to rephrase
+to restate
+in essence
+essentially
+basically
+fundamentally
+at its core
+in the main
+for the most part
+by and large
+on the whole
+generally speaking
+broadly speaking
+in broad terms
+as a rule
+as a general rule
+typically
+usually
+ordinarily
+commonly
+frequently
+often
+in many cases
+in most cases
+in some cases
+in certain cases
+under certain circumstances
+in this case
+in that case
+in such a case
+in such cases
+to this end
+for this purpose
+with this in mind
+with this intention
+in this regard
+in this respect
+in this connection
+in connection with
+regarding
+with regard to
+with respect to
+concerning
+as regards
+as for
+as to
+in terms of
+from the standpoint of
+from the perspective of
+from the point of view of
+in relation to
+relative to
+vis-à-vis
+pertaining to
+apropos of
+apropos
+incidentally
+by the way
+parenthetically
+as an aside
+to digress
+to return to the point
+to get back to the point
+to resume
+to continue
+moving on
+turning to
+shifting to
+on another note
+on a related note
+on a different note
+speaking of which
+that brings us to
+this leads us to
+this brings us to
+from this
+from that
+out of this
+out of that
+arising out of
+following from
+building on
+expanding on
+elaborating on
+developing this further
+taking this further
+pushing this further
+going further
+going deeper
+digging deeper
+looking closer
+looking more closely
+examining more closely
+upon closer inspection
+upon closer examination
+on closer inspection
+on closer examination
+in retrospect
+looking back
+looking ahead
+going forward
+from now on
+hereafter
+henceforward
+in the future
+in times to come
+one day
+someday
+at some point
+at some stage
+at a later stage
+at a later date
+in the near future
+in the distant future
+before long
+ere long
+in no time
+before you know it
+all of a sudden
+suddenly
+abruptly
+unexpectedly
+out of the blue
+without warning
+without notice
+at once
+immediately
+instantly
+right away
+straight away
+forthwith
+promptly
+without delay
+with no delay
+in an instant
+in a moment
+in a flash
+in the blink of an eye
+at that moment
+at that point
+at that time
+at that juncture
+just then
+right then
+right there
+then and there
+there and then
+at the same moment
+in the same moment
+in the same breath
+in the same vein
+along the same lines
+in a similar vein
+in a similar fashion
+in a similar manner
+in like manner
+in like fashion
+in the same fashion
+in the same manner
+in this fashion
+in this manner
+in this way
+in that way
+in such a way
+in such a manner
+by this means
+by that means
+by these means
+by those means
+through this
+through that
+via this
+via that
+by means of
+by way of
+by dint of
+by force of
+by reason of
+by virtue of the fact that
+in the process
+in the course of
+during the course of
+over the course of
+throughout
+all through
+all throughout
+from start to finish
+from beginning to end
+from first to last
+end to end
+side by side
+hand in hand
+shoulder to shoulder
+in tandem
+in concert
+in unison
+in harmony
+in accord
+in agreement
+in alignment
+in line with
+consistent with
+compatible with
+in keeping with
+in accordance with
+pursuant to
+according to
+as per
+per
+under
+pursuant
+in compliance with
+in conformity with
+in adherence to
+following
+following on from
+building upon
+drawing on
+drawing from
+taking from
+borrowing from
+adopting from
+adapting from
+deriving from
+originating from
+coming from
+emanating from
+issuing from
+proceeding from
+flowing from
+springing from
+growing out of
+branching out from
+extending from
+reaching out from
+stretching from
+ranging from
+varying from
+differing from
+departing from
+diverging from
+deviating from
+straying from
+wandering from
+moving away from
+pulling away from
+drawing away from
+stepping away from
+backing away from
+turning away from
+looking away from
+shifting away from
+switching from
+changing from
+transitioning from
+moving from
+going from
+passing from
+proceeding from
+advancing from
+progressing from
+evolving from
+developing from
+emerging from
+arising from
+coming out of
+coming forth from
+issuing forth from

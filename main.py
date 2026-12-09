@@ -49,6 +49,8 @@ def toggle_edit_on_or_off_edit():
         output.configure(state="normal")
         output_frame_enabled = True
         print("Edit mode on")
+use_markov = False # Set markov to off
+
 def open_file():
     file = tkinter.filedialog.askopenfilename()
     if file.endswith(".txt"): # TODO: Support other file formats such as docx or pdf
@@ -93,6 +95,30 @@ copy_btn.pack(side="left", padx=5)
 save_btn = customtkinter.CTkButton(button_frame, text="Save", command=save, width=40)
 save_btn.pack(side="left", padx=5)
 
+if settings["markov_button"].lower() == "true":
+    toggle_markov = customtkinter.CTkButton(button_frame, text="Markov|X", width=40)
+    toggle_markov.pack(side="left", padx=5)
+already_enabled_once = False
+def toggle_markov_use():
+    global use_markov, already_enabled_once
+    if use_markov:
+        use_markov = False
+        toggle_markov.configure(text="Markov|X")
+        print("Markov off")
+    else:
+        if not already_enabled_once: # Ask the user for confirmation beforehand
+            if tkinter.messagebox.askyesno("Markov chain", "Enable Markov chain?\nIf unsure, read:\nMARKOV_CHAIN.md"):
+                use_markov = True
+                already_enabled_once = True
+                toggle_markov.configure(text="Markov|O")
+                print("Markov on")
+        else:
+            use_markov = True
+            already_enabled_once = True
+            toggle_markov.configure(text="Markov|O")
+            print("Markov on")
+if settings["markov_button"].lower() == "true":
+    toggle_markov.configure(command=toggle_markov_use)
 know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40)
 know_more_btn.pack(side="left", padx=5)
 
@@ -131,7 +157,7 @@ def get_answer():
     remove_non_spcific = False
     if (settings["remove_nonspecific"]).lower() == "true":
         remove_non_spcific = True
-    meanings = get_meaning(phar, discard_percentage=float(settings["discard_percentage"]), remove_nonspecific=remove_non_spcific)
+    meanings = get_meaning(phar, discard_percentage=float(settings["discard_percentage"]), remove_nonspecific=remove_non_spcific, use_markov=use_markov)
     output.tag_config("subject", foreground="#E9AD68")
     output.tag_config("notes", foreground="white")
     output_text_bullet = generate_bullets(meanings,divider=settings["divider"], starter=settings["starter"])
