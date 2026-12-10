@@ -1,56 +1,47 @@
 # Installation guide
-<small>Assuming you have installed python and git, you can follow these commands here.</small>
+<small>I assume you already have python and git installed, and that you at least know how to run commands</small>
 
 ---
 
 ### Step 1
 
-Clone the repository: 
+Run the command: 
 ```bash
 git clone https://github.com/CoolGuy158-Git/Note-Maker
 ```
-and wait for it to be cloned sucessfully (it will take a few seconds).
+and wait for it to finish installation
 
 ### Step 2
 
-Go over to the Note-Maker folder by changing directory:
+Go over to the Note-Maker folder.
 
-**Windows:**
-```bat
-cd Note-Maker
-```
+Run the command (on windows):
 
-**Linux:**
+<small>all you linux user probably good enough to do this anyway</small>
+
 ```bash
 cd Note-Maker
 ```
 
 ### Step 3
 
-Install the Neccessary Libraries:
+Run:
 
-**Windows & Linux:**
 ```bash
 pip install -r requirements.txt
 ```
 
-**For tkinter:**
 
-**Linux:**
+### Step 4
+
+Run ```main.py```
+
+Depending on your configuration, usual command is:
+
 ```bash
-sudo apt install tkinter
-# or sudo dnf install tkinter
-# or sudo pacman -Syu tkinter
-```
-
-### Step 4: Start the program
-
-**Windows:**
-```bat
 python main.py
 ```
 
-**Linux:**
-```bash
-python3 main.py
-```
+### Step 5
+
+Fail your exams

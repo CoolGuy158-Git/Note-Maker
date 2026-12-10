@@ -11,6 +11,9 @@ from notes_gen.subject_class import pick_subject
 from extra_scripts.know_more import make_know_window
 import datetime
 import os
+import docx
+from extra_scripts import simple_save
+import re
 
 settings = {}
 saved_file = False
@@ -18,10 +21,12 @@ with open("core/settings.nm", encoding="utf-8") as f:
     for line in f:
         key, value = line.strip().split(" = ")
         settings[key] = value
-
+with open("core/version.nm", encoding="utf-8") as f:
+    version = f.readline().strip()
 if settings["use_google_tts"].lower() == "true":
     import gtts
     import pygame
+print(f"Notemaker version: {version}") # TODO: Go online and ask github repo for official current version. If higher yea warn user, if not just assume the thing the user is using is beta
 print()
 print("Configurations:")
 print(settings)
@@ -54,11 +59,27 @@ use_markov = False # Set markov to off
 
 def open_file():
     file = tkinter.filedialog.askopenfilename()
-    if file.endswith(".txt"): # TODO: Support other file formats such as docx or pdf
+    if file.endswith(".txt"): # TODO: Support other file formats
         with open(file, "r", encoding="utf-8") as f:
             content = f.read()
             input_text_box.delete(1.0, "end")
             input_text_box.insert(1.0, content)
+    elif file.endswith(".docx"):
+        doc = docx.Document(file)
+        content = ""
+        for p in doc.paragraphs:
+            content += p.text + "\n"
+        input_text_box.delete(1.0, "end")
+        input_text_box.insert(1.0, content)
+    elif file.endswith(".md"):
+        important_contents = ""
+        with open(file, "r", encoding="utf-8") as f: # Luckily Markdown is a text file so we can just open it like this
+            content = f.read()
+        for linya in content.splitlines():
+            if not linya.startswith(("# ", "## ", "### ", "#### ", "##### ", "###### ")): # Ignore headings
+                important_contents += re.sub(r"[^a-zA-Z0-9\s?.!,]", "", linya) + "\n"
+        input_text_box.delete(1.0, "end")
+        input_text_box.insert(1.0, important_contents)
     else:
         print("File type not supported.")
 
@@ -67,37 +88,56 @@ def copy():
     root.clipboard_clear()
     root.clipboard_append(text)
 
-def save():
+def save(): # TODO: Make it be able to export as a custom flashcards some day and even be able to open it
     global saved_file
     text = output.get("1.0", "end-1c")
     name = "NoteMakerNotes_" + datetime.datetime.now().strftime("%Y%m%d%H%M%S")
-    print(f"Saving file as: notes/{name}")
+    file_save_as = simple_save.make_simple_save(root, settings["theme"], settings["dark_mode"])
+    # By default, save it in a txt format
+    if file_save_as: # TODO: Make it support other file formats, eg. PDF and MD
+        if file_save_as.endswith(".docx"):
+            document = docx.Document()
+            document.add_heading(text.split()[0], level=1)
+            document.add_paragraph(text.partition("\n")[2])
+            paragraph = document.add_paragraph()
+            run = paragraph.add_run("\n\n\n=Made using NoteMaker: https://coolguy158.itch.io/note-maker=")
+            run.italic = True
+            document.save(f"notes/{name}.docx")
+            print(f"Saving file as: notes/{name}.docx")
+            tkinter.messagebox.showinfo("Saved", "Saved as " + name + ".docx")
+            saved_file = True
+        else:
+            print(f"Saving file as: notes/{name}.txt")
 
-    with open("notes/" + name, "w", encoding="utf-8") as f:
-        f.write(text + "\n\n =Made using NoteMaker: https://coolguy158.itch.io/note-maker=")
-    tkinter.messagebox.showinfo("Save", "Saved as: " + f"notes/{name}")
-    saved_file = True
+            with open("notes/" + name + ".txt", "w", encoding="utf-8") as f:
+                f.write(text + "\n\n =Made using NoteMaker: https://coolguy158.itch.io/note-maker=")
+            tkinter.messagebox.showinfo("Save", "Saved as: " + f"notes/{name}")
+            saved_file = True
+    else:
+        print("Cancelling 'SAVE' operation.")
 
+def open_settings(): # TODO: Add an actual GUI for this
+    os.startfile(os.path.abspath("core/settings.nm"))
 menu_bar = customtkinter.CTkFrame(root)
 menu_bar.pack(fill="x", padx=20, pady=(20, 10))
 
 button_frame = customtkinter.CTkFrame(menu_bar, fg_color="transparent")
 button_frame.pack(anchor="center")
 
-edit_btn = customtkinter.CTkButton(button_frame, text="Edit", command=toggle_edit_on_or_off_edit, width=40)
+edit_btn = customtkinter.CTkButton(button_frame, text="Edit", command=toggle_edit_on_or_off_edit, width=40, font=("Arial", 10))
 edit_btn.pack(side="left", padx=5)
 
-open_btn = customtkinter.CTkButton(button_frame, text="Load", command=open_file, width=40)
+open_btn = customtkinter.CTkButton(button_frame, text="Load", command=open_file, width=40, font=("Arial", 10))
 open_btn.pack(side="left", padx=5)
 
-copy_btn = customtkinter.CTkButton(button_frame, text="Copy", command=copy, width=40)
+copy_btn = customtkinter.CTkButton(button_frame, text="Copy", command=copy, width=40, font=("Arial", 10))
 copy_btn.pack(side="left", padx=5)
 
-save_btn = customtkinter.CTkButton(button_frame, text="Save", command=save, width=40)
+save_btn = customtkinter.CTkButton(button_frame, text="Save", command=save, width=40, font=("Arial", 10))
 save_btn.pack(side="left", padx=5)
 
 if settings["markov_button"].lower() == "true":
-    toggle_markov = customtkinter.CTkButton(button_frame, text="Markov|X", width=40)
+    toggle_markov = customtkinter.CTkButton(button_frame, text="Markov|X", width=40, font=("Arial", 10))
     toggle_markov.pack(side="left", padx=5)
 already_enabled_once = False
 def toggle_markov_use():
@@ -120,8 +160,11 @@ def toggle_markov_use():
             print("Markov on")
 if settings["markov_button"].lower() == "true":
     toggle_markov.configure(command=toggle_markov_use)
-know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40)
+know_more_btn = customtkinter.CTkButton(button_frame, text="Know More", command=lambda: make_know_window(root, color_scheme_file=settings["theme"], dark=settings["dark_mode"]), width=40, font=("Arial", 10))
 know_more_btn.pack(side="left", padx=5)
+
+settings_btn = customtkinter.CTkButton(button_frame, text="Settings", command=open_settings, width=40, font=("Arial", 10))
+settings_btn.pack(side="left", padx=5)
 
 if settings["use_google_tts"].lower() == "true":
     def read():
@@ -138,7 +181,7 @@ if settings["use_google_tts"].lower() == "true":
             pygame.mixer.quit()
         except Exception as e:
             tkinter.messagebox.showerror("Error", f"Unknown error: {e}")
-    read_btn = customtkinter.CTkButton(button_frame, text="Read Aloud", command=read, width=40)
+    read_btn = customtkinter.CTkButton(button_frame, text="Read Aloud", command=read, width=40, font=("Arial", 8))
     read_btn.pack(side="left", padx=5)
 
 input_text_box = customtkinter.CTkTextbox(root, border_width=int(settings["border_width"]))

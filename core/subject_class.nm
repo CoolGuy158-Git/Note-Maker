@@ -2,6 +2,8 @@
 # Well technically I am, but that's only cuz of child labor laws!
 # Anyways yea, this is pretty cool and big.
 {
+    "Unknown Subject": [],
+
     "biology": [
         "cell", "organism", "photosynthesis", "mitochondria",
         "dna", "rna", "genetics", "evolution", "species",
@@ -811,7 +813,5 @@
         "baptism", "confirmation", "confession",
         "holy communion", "religious history",
         "sacred text", "religious symbolism"
-    ],
-
-    "Unknown Subject Category": []
+    ]
 }

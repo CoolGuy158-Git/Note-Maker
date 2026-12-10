@@ -42,14 +42,14 @@ def eval_com(sentence:str):
         score += 5
     else:
         score -= 5
-    if len(sentence.split()) > 5: # If sentence is less than five, there's a high likelihood its incomplete
+    if len(sentence.split()) > 5: # If sentence is less than three, there's a high likelihood its incomplete
         score += 3
     else:
         score -= 3
 
     # Now calculate the score percentage
     # Assuming you didn't change the algo
-    # The max score is 38
+    # The max score is 18
     max_score = 38
     score_percentile = (score/max_score)*100
     print(f"Sentence: {sentence}, score: {score}, score_percentile: {score_percentile}")
