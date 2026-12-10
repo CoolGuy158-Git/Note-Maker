@@ -1,8 +1,6 @@
 import tkinter
 import json
 
-from sympy.codegen.ast import continue_
-
 
 def make_simple_save(parent_root, color_scheme_file, dark):
     with open(color_scheme_file, "r", encoding="utf-8") as f:
