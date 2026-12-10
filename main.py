@@ -38,7 +38,8 @@ root = customtkinter.CTk()
 root.attributes("-alpha", settings["windows_alpha"])
 root.geometry("500x600")
 root.title("NoteMaker")
-# root.iconbitmap("assets/pictures/icon.ico") | Commented this line because program breaks
+if os.path.exists("assets/pictures/icon.ico"): # Do a check if the file exists, if no just use default ctk icon
+    root.iconbitmap("assets/pictures/icon.ico")
 def toggle_edit_on_or_off_edit():
     global output_frame_enabled
     if output_frame_enabled:
